@@ -25,23 +25,23 @@ object FolderBlurSpec {
     val MAX_BLUR_RADIUS_DP = 58.dp
     val IN_APP_STATIC_BLUR_DP = 38.dp
 
-    // Scrim dimming behind the frosted card
-    const val BLUR_ENABLED_SCRIM_ALPHA = 0.24f
-    const val FALLBACK_NO_BLUR_SCRIM_ALPHA = 0.60f
+    // Opaque scrim outside the enlarged popup view so background/home screen never shows through transparently
+    const val BLUR_ENABLED_SCRIM_ALPHA = 1.0f
+    const val FALLBACK_NO_BLUR_SCRIM_ALPHA = 1.0f
 
-    // Frosted ("milky") card tint alpha when cross-window blur is active
-    const val CARD_TINT_ALPHA_LIGHT = 0.38f
-    const val CARD_TINT_ALPHA_DARK = 0.38f
-    const val CARD_TINT_ALPHA_CLEAR = 0.26f
+    // High-opacity card tint alpha when seated over an opaque scrim (preserves crisp card separation & legibility)
+    const val CARD_TINT_ALPHA_LIGHT = 0.92f
+    const val CARD_TINT_ALPHA_DARK = 0.88f
+    const val CARD_TINT_ALPHA_CLEAR = 0.84f
 
-    // Opaque fallback card tint alpha when cross-window blur is disabled / pre-Android 12
-    const val FALLBACK_CARD_TINT_ALPHA_LIGHT = 0.92f
-    const val FALLBACK_CARD_TINT_ALPHA_DARK = 0.88f
-    const val FALLBACK_CARD_TINT_ALPHA_CLEAR = 0.84f
+    // Fallback card tint alpha when cross-window blur is disabled / pre-Android 12
+    const val FALLBACK_CARD_TINT_ALPHA_LIGHT = 0.95f
+    const val FALLBACK_CARD_TINT_ALPHA_DARK = 0.92f
+    const val FALLBACK_CARD_TINT_ALPHA_CLEAR = 0.88f
 
-    // Faint 1dp highlight edge (One UI dark folder card is virtually borderless)
+    // Faint 1dp highlight edge separating card surface from the opaque scrim
     const val HIGHLIGHT_EDGE_ALPHA_LIGHT = 0.22f
-    const val HIGHLIGHT_EDGE_ALPHA_DARK = 0.06f
+    const val HIGHLIGHT_EDGE_ALPHA_DARK = 0.10f
     val HIGHLIGHT_EDGE_WIDTH = 1.dp
 
     // Shared expanded card corner radius & blur ramp bounds

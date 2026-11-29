@@ -622,20 +622,19 @@ class ContainerTransformMotionTest {
     }
 
     @Test
-    fun `FolderBlurSpec matches Samsung One UI blur bounds, frosted tints, and stronger no-blur fallback`() {
+    fun `FolderBlurSpec matches opaque popup scrim and high-contrast card tints`() {
         assertTrue(FolderBlurSpec.MAX_BLUR_RADIUS_DP.value in 30f..60f)
         assertTrue(FolderBlurSpec.maxBlurRadiusPx(androidx.compose.ui.unit.Density(3f)) >= 120)
-        assertTrue(FolderBlurSpec.BLUR_ENABLED_SCRIM_ALPHA in 0.15f..0.25f)
-        assertTrue(FolderBlurSpec.CARD_TINT_ALPHA_LIGHT in 0.25f..0.40f)
-        assertTrue(FolderBlurSpec.CARD_TINT_ALPHA_DARK in 0.25f..0.40f)
+        assertEquals(1.0f, FolderBlurSpec.BLUR_ENABLED_SCRIM_ALPHA, 0.001f)
+        assertEquals(1.0f, FolderBlurSpec.FALLBACK_NO_BLUR_SCRIM_ALPHA, 0.001f)
+        assertEquals(1.0f, FolderBlurSpec.scrimAlpha(isBlurEnabled = true), 0.001f)
+        assertEquals(1.0f, FolderBlurSpec.scrimAlpha(isBlurEnabled = false), 0.001f)
+        assertTrue(FolderBlurSpec.CARD_TINT_ALPHA_LIGHT >= 0.85f)
+        assertTrue(FolderBlurSpec.CARD_TINT_ALPHA_DARK >= 0.80f)
         assertTrue(FolderBlurSpec.HIGHLIGHT_EDGE_ALPHA_DARK <= 0.10f)
 
         assertEquals(0f, FolderBlurSpec.computeBlurProgress(0f), 0.001f)
         assertEquals(1f, FolderBlurSpec.computeBlurProgress(1f), 0.001f)
-        assertTrue(
-            FolderBlurSpec.scrimAlpha(isBlurEnabled = false) >
-                FolderBlurSpec.scrimAlpha(isBlurEnabled = true)
-        )
 
         for (style in listOf(
             FolderBgStyles.DYNAMIC,
@@ -647,8 +646,8 @@ class ContainerTransformMotionTest {
                 val blurOn = FolderBlurSpec.cardTintAlpha(style, dark, isBlurEnabled = true)
                 val blurOff = FolderBlurSpec.cardTintAlpha(style, dark, isBlurEnabled = false)
                 assertTrue(
-                    "Fallback tint alpha ($blurOff) must exceed blur-on tint ($blurOn) for $style dark=$dark",
-                    blurOff > blurOn
+                    "Fallback tint alpha ($blurOff) must be at least blur-on tint ($blurOn) for $style dark=$dark",
+                    blurOff >= blurOn
                 )
             }
         }
